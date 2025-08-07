@@ -24,9 +24,7 @@ function syncCIandAsset() {
         // If mapping exists, process the asset
         if (statusMapping[ciStatus]) {
             var assetGr = new GlideRecord("alm_asset");
-            assetGr.get(hardwareCIGr.asset.toString());
-            assetGr.query();
-            if (assetGr.next()) {
+            if (assetGr.get(hardwareCIGr.asset.toString())) {
                 // Iterate through all possible mappings for the CI status
                 for (var i = 0; i < statusMapping[ciStatus].length; i++) {
                     var mapping = statusMapping[ciStatus][i];
